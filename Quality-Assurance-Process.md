@@ -1,5 +1,5 @@
 # QA for this project  
-In order to ensure quality of our product without interrupting agility and speed in the development process, the DOL 14c team (TTS, vendor, WHD, DOL) will implement the following process below.  The goal of this process is to perform the right sized amount and type of testing in a quick and agile fashion.  The process below describes the following types of tests that should occur throughout the implementation:  
+In order to ensure quality of our product without interrupting agility and speed in the development process, the DOL 14c team (TTS, vendor, WHD, DOL) will implement the following process below.  The goal of this process is to perform the right sized amount and type of testing in a quick and agile fashion.  The process below describes the following types of tests that may occur throughout the implementation:  
 1. Unit Testing  
 2. Automated Functional Testing  
 3. Regression Testing  
