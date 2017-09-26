@@ -1,4 +1,4 @@
-# Jenkins Server Setup
+# Jenkins server configuration
 1. [Install and setup Jenkins on your build server](https://jenkins.io/download/).
 2. Create a new "FreeStyle Project".
 3. Install and enable the following plugins for your Jenkins instance: GitHub Branch Source Plugin, GitHub Integration Plugin and MSBuild Plugin.
@@ -45,7 +45,7 @@
         #Example
         "C:\Program Files (x86)\IIS\Microsoft Web Deploy V3\msdeploy.exe" -verb:sync -source:package="C:\temp\web.zip" -dest:contentPath="Default Web Site",computerName="https://dol-whd-section14c-api-int.eastus.cloudapp.azure.com:8172/msdeploy.axd?site=Default%20Web%20Site",username="section14c",password="0H2h!1Y#b!q73WS",authType="Basic",includeAcls="False" -allowUntrusted
          ```
-# Target Deploy Server
+# Target deploy server (api, ui, db)
   **NOTE: You must enable incoming traffic for ports 443(https), 80(http), 8172 (Web Deploy), and 3389 (RDP)**
   1. Add the IIS Role to the target deploy server; adding Internet Information Services (IIS) and various connected components to a server turns it into a Web Server. This needs to be done in order to run web applications on the server. 
      1. Connect to your target deploy server through a remote desktop connection
