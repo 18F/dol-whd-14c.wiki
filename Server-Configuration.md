@@ -4,9 +4,9 @@ Prerequisites: Windows Server, IIS, .Net 4.6, Web API 2.x (latest for MVC 5 stac
 The IIS server must be configured with an HTTPS endpoint that has a valid signed SSL certificate
 
 ## UI
-Prerequisites: HTTP server (IIS, Apache, Nginx, etc.)
+Prerequisites: Windows Server, IIS, IIS Url Rewrite Module
 
-The HTTP server must be configured with an HTTPS endpoint that has a valid signed SSL certificate
+The IIS server must be configured with an HTTPS endpoint that has a valid signed SSL certificate
 
 ## Jenkins
 Prerequisites: Windows server. Any version that Jenkins supports should work. We used Windows Server 2016 datacenter.
