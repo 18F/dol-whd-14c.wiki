@@ -38,7 +38,7 @@ ibm_database_addins_for_visualstudio_v11.1.exe](https://www-01.ibm.com/marketing
     5. In the Build Environment section, select "Delete workspace before build starts".
 9. Create necessary build steps to build, test, and deploy your application. You can use the environment variables you set up previously.
  
-## Web project build steps
+## DOL.WHD.Section14c.WEB project build steps
 1. NPM Build & Test steps
    ```
    cd DOL.WHD.Section14c.Web
@@ -49,7 +49,7 @@ ibm_database_addins_for_visualstudio_v11.1.exe](https://www-01.ibm.com/marketing
    ```
    "C:\Program Files (x86)\IIS\Microsoft Web Deploy V3\msdeploy.exe" -verb:sync -source:contentPath="%WORKSPACE%\DOL.WHD.Section14c.Web\dist" -dest:contentPath=%INT_UI_DEPLOY_URL%,username=%INT_UI_USERNAME%,password=%INT_UI_PASSWORD%,authType="Basic",includeAcls="False" -allowUntrusted -setParam:kind="TextFile",scope="\\env.js$",match="<api_url_for_jenkins>",value=%INTEGRATION_URL_API% -setParam:kind="TextFile",scope="\\env.js$",match="<reCaptchaSiteKey_for_jenkins>",value=%RECAPTCHA_SITE_KEY%
    ```
-## Api project build steps
+## DOL.WHD.Section14c.API project build steps
 1. Restore nuget packages
    ```
    C:\nuget.exe restore DOL.WHD.Section14c.sln
