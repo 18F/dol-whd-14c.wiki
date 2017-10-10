@@ -22,35 +22,54 @@
     5. Enter a name for your NodeJS installation and check "Install Automatically"
     6. Choose a node version
     7. Finish configuring your build tools by clicking "Save" at the bottom of the screen
-5. From your dashboard, click New Item and then select "FreeStyle Project". If you created a freestyle project in the second step, navigate to the freestyle project that you created by clicking on it in the dashboard.
-6. Configure your project to pull from GitHub
-   2. Select "Git" as the source control management system in the Source Code Management section
-   3. Enter the url to your GitHub repository (.git) that you want to link to Jenkins
-   4. Enter the branch that you want to link to this FreeStyle Project
-   5. In the Build Triggers section, select "GitHub hook trigger for GITScm polling".
-   6. In the Build Environment section, select "Delete workspace before build starts".
-7. Create a build step to restore nuget packages for your project. Do this by clicking the "Add build step" drop down and choosing "Windows Batch Command"
-       ```
-       <path to nuget.exe> restore <path to visual studio .sln file>
+6. Configure environment variables
+    1. Navigate to Manage Jenkins >> Configure System
+    2. In the "Global Properties" section, check "Environment Variables" and add your desired variables to the jenkins server. 
+7. From your dashboard, click New Item and then select "FreeStyle Project". If you created a freestyle project in the second step, navigate to the freestyle project that you created by clicking on it in the dashboard.
+8. Configure your project to pull from GitHub
+    1. Select "Git" as the source control management system in the Source Code Management section
+    2. Enter the url to your GitHub repository (.git) that you want to link to Jenkins
+    3. Enter the branch that you want to link to this FreeStyle Project
+    4. In the Build Triggers section, select "GitHub hook trigger for GITScm polling".
+    5. In the Build Environment section, select "Delete workspace before build starts".
+9. Create necessary build steps to build, test, and deploy your application. You can use the environment variables you set up previously.
+ 
+## Web project build steps
+1. NPM Build & Test steps
+   ```
+   cd DOL.WHD.Section14c.Web
+   npm install && npm run deploy
+   npm test
+   ```
+2. WebDeploy
+   ```
+   "C:\Program Files (x86)\IIS\Microsoft Web Deploy V3\msdeploy.exe" -verb:sync -source:contentPath="%WORKSPACE%\DOL.WHD.Section14c.Web\dist" -dest:contentPath=%INT_UI_DEPLOY_URL%,username=%INT_UI_USERNAME%,password=%INT_UI_PASSWORD%,authType="Basic",includeAcls="False" -allowUntrusted -setParam:kind="TextFile",scope="\\env.js$",match="<api_url_for_jenkins>",value=%INTEGRATION_URL_API% -setParam:kind="TextFile",scope="\\env.js$",match="<reCaptchaSiteKey_for_jenkins>",value=%RECAPTCHA_SITE_KEY%
+   ```
+## Api project build steps
+1. Restore nuget packages
+   ```
+   C:\nuget.exe restore DOL.WHD.Section14c.sln
+   ```
+   
+2. MSBuild
+   ```
+   /P:AllowUntrustedCertificate=true /p:DeployOnBuild=true /p:WebPublishMethod=Package /p:DeployIISAppPath="DefaultSite" /p:PackageAsSingleFile=true /p:PackageLocation="C:\temp\web.zip"
 
-       # Example:
-       C:\nuget.exe restore DOL.WHD.Section14c.sln
-       ```
-    5. Create build step to build your project solution. Do this by clicking the "Add build step" drop down and choosing the "Build a Visual Studio project or solution using MSBuild". Choose the name of your msbuild installation you designated earlier. Enter the following parameters below into the command line arguments section:
+   ```
+3. MSTest
+   ```
+   "C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\mstest.exe" /resultsfile:"%WORKSPACE%\AutomationTestAssistantResults.trx" /testcontainer:"%WORKSPACE%\DOL.WHD.Section14c.Test\bin\Debug\DOL.WHD.Section14c.Test.dll"
+   ```
+4. WebDeploy
+   ```
+   "C:\Program Files (x86)\IIS\Microsoft Web Deploy V3\msdeploy.exe" -verb:sync -source:package="C:\temp\web.zip" -dest:auto,computerName=%INT_API_DEPLOY_URL%,username=%INT_API_USERNAME%,password=%INT_API_PASSWORD%,authType="Basic",includeAcls="False" -allowUntrusted -setParam:kind="XmlFile",scope="web\.config$",match="/configuration/connectionStrings/add[@name='ApplicationDbContext']/@connectionString",value=%DB_CONNECTION_STRING% -setParam:kind="XmlFile",scope="web\.config$",match="/configuration/appSettings/add[@key='ReCaptchaSecretKey']/@value",value=%RECAPTCHA_SERVER_KEY% -setParam:kind="XmlFile",scope="web\.config$",match="/configuration/system.net/mailSettings/smtp/network/@host",value=%SMTP_SERVER% -setParam:kind="XmlFile",scope="web\.config$",match="/configuration/system.net/mailSettings/smtp/network/@userName",value=%SMTP_USERNAME% -setParam:kind="XmlFile",scope="web\.config$",match="/configuration/system.net/mailSettings/smtp/network/@password",value=%SMTP_PASSWORD% -setParam:kind="XmlFile",scope="web\.config$",match="/configuration/system.net/mailSettings/smtp/network/@port",value="465"
 
-       ```
-       /P:AllowUntrustedCertificate=true /p:DeployOnBuild=true /p:WebPublishMethod=Package /p:DeployIISAppPath="<" /p:PackageAsSingleFile=true /p:PackageLocation="C:\temp\web.zip"
-       ```
-      
-     6. Create post build step to deploy your application to an azure vm
+   ```
 
-        ```
-        #Example
-        "C:\Program Files (x86)\IIS\Microsoft Web Deploy V3\msdeploy.exe" -verb:sync -source:package="C:\temp\web.zip" -dest:contentPath="Default Web Site",computerName="https://dol-whd-section14c-api-int.eastus.cloudapp.azure.com:8172/msdeploy.axd?site=Default%20Web%20Site",username="section14c",password="0H2h!1Y#b!q73WS",authType="Basic",includeAcls="False" -allowUntrusted
-         ```
+
 # Target deploy server (api, ui, db)
   **NOTE: You must enable incoming traffic for ports 443(https), 80(http), 8172 (Web Deploy), and 3389 (RDP)**
-  1. Add the IIS Role to the target deploy server; adding Internet Information Services (IIS) and various connected components to a server turns it into a Web Server. This needs to be done in order to run web applications on the server. 
+1. Add the IIS Role to the target deploy server; adding Internet Information Services (IIS) and various connected components to a server turns it into a Web Server. This needs to be done in order to run web applications on the server. 
      1. Connect to your target deploy server through a remote desktop connection
      2. Server Manager will open when you log in, click on "Add roles and features" near the top
      3. Click "Next"
