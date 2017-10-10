@@ -19,27 +19,26 @@
 # Setup
 1. Clone this repository to your local machine
 ```
-git clone
+git clone "https://github.com/18F/dol-whd-14c.git"
+cd dol-whd-14c
 ```
-2. cd into dol-whd-14c
 
 ## Front-End
 1. cd into DOL.WHD.Section14c-WEB
 2. checkout desired branch in git
 ```
-git checkout
+git checkout <branch-name>
 ```
-3. run
+4. edit env.js environment variables; use api_url of integration environment
+5. run
 ```
-npm install
+npm install && npm start
 ```
-
-3. run
-```
-npm start
-```
-
-4. visit https://localhost:3333 in your browser
+6. visit https://localhost:3333 in your browser
 
 ## Backend
+1. Start local db2 server
+2. Open Visual Studio solution file in DOL.WHD.Section14c.API folder
+3. Edit connection string in DOL.WHD.Section14c.API/Web.config
+4. Build project
 
