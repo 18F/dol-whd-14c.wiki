@@ -86,5 +86,6 @@
      4. When the popup asks if you would like to stay connected with the latest Web Platform components, click Yes. This will open the site to install the Web Platform Installer. Click on the Free Download button and run the installer.
      5. In the search bar for the Web Platform Installer type "Web Deploy"
      6. Click "Add" for all three of the Web Deploy 3.5 components, click install, and accept the terms of use, then wait for the install to complete
+     7. In the search bar for the Web Platform Installer type "rewrite" and install the URL Rewrite component
      7. Reboot the VM
 
