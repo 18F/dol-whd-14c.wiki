@@ -10,6 +10,10 @@
    2. [Download and install Visual Studio Build Tools](https://www.visualstudio.com/thank-you-downloading-visual-studio/?sku=BuildTools&rel=15) on your Jenkins build server. Be sure to select the Visual C++ build tools, Web development build tools, .NET Core build tools libraries during installation.
    3. [Download nuget.exe](https://www.nuget.org/downloads) on your build server
    4. [Download and install webdeploy](https://www.microsoft.com/en-us/download/details.aspx?id=43717)
+   5. [Download and install "IBM Data Server Client Packages" special_35279_ntx64_dsdriver_EN.exe](
+https://www-945.ibm.com/support/fixcentral/swg/downloadFixes?parent=ibm%7EInformation%2BManagement&product=ibm/Information+Management/IBM+Data+Server+Client+Packages&release=All&platform=All&function=fixId&fixids=special_35279_DSClients-ntx64-dsdriver-10.5.600.232-FP006%3A898521251824283008&includeRequisites=1&includeSupersedes=0&downloadMethod=http)
+   6. [Download and Install "IBM Database Add-Ins for Visual Studio"
+ibm_database_addins_for_visualstudio_v11.1.exe](https://www-01.ibm.com/marketing/iwm/iwm/web/reg/pick.do?source=swg-daivs&lang=en_US)
 4. Configure your build tools by setting the locations for MSBuild and NodeJS
     1. Log back into your Jenkins server and navigate to your Dashboard. Click on Manage Jenkins >> Global Configuration Tool. Scroll down to the MSBuild section and click "MS Build Installations".
     2. Enter a name for your MSBuild installation.
@@ -79,7 +83,7 @@
      7. Click "Add features" from the new window
      8. Click "Next" on the next 4 screens, then click Install
      9. Wait until installation is complete, then click Close
-  2. Install Web Deploy on the target deploy server
+  2. Install Web Deploy and URL Rewrite on the target deploy server
      1. Disable IE Enhanced Security Configuration by clicking on "Local Server" in the Server Manager, then click "On" next to the setting and change the setting to off for administrators
      2. Open the charms on the right side of the screen and select search, then type in Internet Information Services, click on the result in the list (this will open Internet Information Services (IIS) Manager
      3. Click on the triangle to the left of the VM listed in the Connections Menu
@@ -87,5 +91,8 @@
      5. In the search bar for the Web Platform Installer type "Web Deploy"
      6. Click "Add" for all three of the Web Deploy 3.5 components, click install, and accept the terms of use, then wait for the install to complete
      7. In the search bar for the Web Platform Installer type "rewrite" and install the URL Rewrite component
-     7. Reboot the VM
+  3. Install necessary DB2 packages
+     1. [Download and install "IBM Data Server Client Packages" special_35279_ntx64_dsdriver_EN.exe](
+https://www-945.ibm.com/support/fixcentral/swg/downloadFixes?parent=ibm%7EInformation%2BManagement&product=ibm/Information+Management/IBM+Data+Server+Client+Packages&release=All&platform=All&function=fixId&fixids=special_35279_DSClients-ntx64-dsdriver-10.5.600.232-FP006%3A898521251824283008&includeRequisites=1&includeSupersedes=0&downloadMethod=http)  
+  4. Reboot the VM
 
