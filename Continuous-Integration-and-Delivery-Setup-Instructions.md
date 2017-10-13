@@ -97,6 +97,6 @@ ibm_database_addins_for_visualstudio_v11.1.exe](https://www-01.ibm.com/marketing
 https://www-945.ibm.com/support/fixcentral/swg/downloadFixes?parent=ibm%7EInformation%2BManagement&product=ibm/Information+Management/IBM+Data+Server+Client+Packages&release=All&platform=All&function=fixId&fixids=special_35279_DSClients-ntx64-dsdriver-10.5.600.232-FP006%3A898521251824283008&includeRequisites=1&includeSupersedes=0&downloadMethod=http)  
   4. Reboot the VM
 
-** NOTE: see the respective Wiki page for setting up a working SMTP server on your windows machine with SendGrid**
+**NOTE: see the respective Wiki page for setting up a working SMTP server on your windows machine with SendGrid**
 
 
