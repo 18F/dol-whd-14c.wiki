@@ -29,7 +29,8 @@ cd dol-whd-14c
 ```
 git checkout <branch-name>
 ```
-4. edit env.js environment variables; use api_url of integration environment
+4. edit env.js environment variables; use api_url of integration environment -- changes to this file will not effect deployment. If you add variables to this file, they will not be used in deployment. If you need to add additional environment variables that will be used in deployment, you must also edit the src/deploy/env.js file to include placeholders that can be recognized by the parameters.xml in the same directory (this env.js file should not contain any actual values, secrets, or urls).
+
 5. run
 ```
 npm install && npm start
@@ -39,6 +40,6 @@ npm install && npm start
 ## Backend
 1. Start local db2 server
 2. Open Visual Studio solution file in DOL.WHD.Section14c.API folder
-3. Edit connection string in DOL.WHD.Section14c.API/Web.config
-4. Build project
+3. Edit connection string in DOL.WHD.Section14c.API/Web.config with your username and password for db2.
+4. Build project and visit https://localhost:44399 in your browser to browse the API.
 
