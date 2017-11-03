@@ -1,0 +1,19 @@
+
+1)	A new Sprint branch is made available by 18F at the beginning of each sprint. This will be a forward merge from master.
+2)	Developers will create feature branches from this Sprint branch to perform their work. 
+3)	If two developers need to collaborate on their stories, they will work on the same feature branch created for this purpose.
+4)	Developers by default perform their testing on their local machine during most of the sprint.
+5)	All feature branches get merged back to Sprint branch ideally a few days before end of sprint to allow for integration testing on the integration environment.
+6)	As things stand, Sprint branch deploys to the integration (Dev) environment through Jenkins CI. This necessitates reconfiguring Jenkins at the beginning of each sprint. 
+a.	Alternative implementations are possible but not required by WHD. These would require an extra “ais” branch but can be discussed only if AIS needs to.
+7)	WHD, Cert Team will look at “integration” environment for reviewing issues in the current sprint.
+8)	WHD, Cert Team will look at “QA” environment for reviewing issues from previous sprints (more stable).
+9)	At the end of Sprint X, assuming sprint deliverable is accepted (after demo, code review, QA, etc.) Sprint X code is merged to “master” branch which will trigger a build on the “QA” environment.
+10)	Defects found on the QA environment: Fixes will have to be made on a child branch of “master” and merged to “main” after it is reviewed (by a peer/stakeholder) on the developer laptop. Once fix is approved by stakeholder fix branch must be merged to “master”. In addition, “fix” must be forward merged to Sprint X branch. All Developers must be notified of this forward merge.
+11)	Defects found in Integration environment: If found during the sprint, defect must be recorded as a comment in the appropriate issue (am assuming that communication with developer would have occurred). Fix for the defect will be in the feature branch off Sprint X branch. If feature branch was merged in to the Sprint X branch prior to the fix, forward merge from the Sprint X branch in to the feature branch, fix code in the feature branch, and after review (not Sprint review) merge feature branch back to the Sprint X branch.
+12)	When working on any feature branch, forward merge from a SprintX branch sometimes might cause a merge conflict or a blocking error. These need to be resolved at the highest priority. These kinds of errors are minimized if developers who need to work on dependent stories have a common feature branch.
+13)	Before merging in to a SprintX branch from a feature branch, forward merge from the Sprint X branch to feature branch, retest to ensure that your code still works. And only then merge from the feature branch to the SprintX branch. Ideally this must be done a few days prior to the end of the Sprint X to stabilize the Sprint deliverable.
+14)	There must be a Sprint demo before a Sprint retrospective. 
+15)	At the beginning of a Sprint, Developers will confirm their implementation understanding of the story with developer stakeholders. Issues will be groomed/revised as necessary from a developer perspective.  During the sprint validate the implementation is on course with quick huddles/shadowing/pairing as needed. Peer testing of stories can help uncover implementation defects. 
+16)	At the beginning of a Sprint, from a QA perspective, QA/manual tester/Developer assigned to the story will record  happy test paths, boundary conditions, and unhappy test paths. During the Sprint manual/Dev testing is likely to result in additional test cases. These need to be also recorded as well and associated with the story. Nothing onerous. By the end of period of performance these test cases can be collected to form a test suite, can be used to create a set of validation tests that need to be performed as a part of each Sprint deliverable.
+ 
