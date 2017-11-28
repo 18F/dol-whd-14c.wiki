@@ -37,7 +37,7 @@ npm install && npm start
 ```
 6. visit https://localhost:3333 in your browser
 
-** NOTE: use log.info [see loglevel npm package](https://github.com/pimterry/loglevel) instead of console.log for development
+** NOTE: use [log.info](https://github.com/pimterry/loglevel) instead of console.log for development
 
 ## Backend
 1. Start local db2 server
