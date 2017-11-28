@@ -37,6 +37,8 @@ npm install && npm start
 ```
 6. visit https://localhost:3333 in your browser
 
+** NOTE: use log.info instead of console.log for development
+
 ## Backend
 1. Start local db2 server
 2. Open Visual Studio solution file in DOL.WHD.Section14c.API folder
