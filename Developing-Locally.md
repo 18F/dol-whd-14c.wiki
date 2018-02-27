@@ -1,8 +1,8 @@
 
 # Prerequisites
 ## WEB (front-end)
-- Node JS (>6.11.4)
-- NPM (>5.3.0)
+- Node JS (>6.11.4 && <= 8.0.0) 
+- NPM (>5.3.0 && <= 5.3.0)
 
 ## API (back-end)
 - Visual Studio (>2015)
